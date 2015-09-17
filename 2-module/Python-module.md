@@ -2,7 +2,7 @@
 **sids** as a module is like any other Python module, simply
 issue
 
-     import sids
+    import sids
 
 to get access to **sids** in your Python script.
 
@@ -18,8 +18,8 @@ many operations and functionality. To utilise sids there are
    To create a new [[Atom|python-atom]] object one can call via one
    of these methods
 
-       C1 = sids.Atom(6)
-       C2 = sids.Atom[6]
+        C1 = sids.Atom(6)
+        C2 = sids.Atom[6]
 
     which results in a similar object.
 
@@ -36,7 +36,7 @@ many operations and functionality. To utilise sids there are
 
    To create a super cell
 
-       sc = sids.SuperCell([5,10,20],[5,3,1])
+        sc = sids.SuperCell([5,10,20],[5,3,1])
 
    which creates a super cell of `5x10x20` Angstrom and with a super cell
    with 5 auxiliary super cells in the *x* direction (2 on each side),
@@ -61,7 +61,7 @@ many operations and functionality. To utilise sids there are
 
    To create a geometry one does
 
-       geom = sids.Geometry([[0,0,0],[1,1,1]])
+        geom = sids.Geometry([[0,0,0],[1,1,1]])
        
    which creates a geometry with two atoms, each atom defaults to the
    Hydrogen atom, and the unit cell is in this case automatically
@@ -70,7 +70,7 @@ many operations and functionality. To utilise sids there are
 
    To set all atoms equivalently simply do
   
-       geom = sids.Geometry([[0,0,0],[1,1,1]],sids.Atom[2])
+        geom = sids.Geometry([[0,0,0],[1,1,1]],sids.Atom[2])
 
    for Helium atoms.
 
