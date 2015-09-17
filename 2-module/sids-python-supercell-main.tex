@@ -1,26 +1,27 @@
-\documentclass[9pt]{article}
+\documentclass{article}
 
-\input ../common.tex
+\input{../common.tex}
 
 \begin{document}
 
 \tikzsetnextfilename{sids-python-supercell}
-\begin{tikzpicture}[x=.5cm]
+\begin{tikzpicture}
   % Draw super cells
-  \foreach \y in {-1,0,1} {
-      \foreach \x in {-2,-1,0,1,2} {
-          \draw[densely dotted] (\x,\y) rectangle ++(1,1);
-      }
+  \foreach \y in {-1,0,1,2} {
+      \draw[densely dotted] (-1,\y) -- ++(2.5,0);
+  }
+  \foreach \x in {-1,-.5,0,.5,1,1.5} {
+      \draw[densely dotted] (\x,-1) -- ++(0,3);
   }
   % Draw the unit-cell rectangle in full
-  \draw (0,0) rectangle ++(1,1);
+  \draw (0,0) rectangle ++(.5,1);
   
   % Add coordinate system arrows
-  \draw[->] (0,-1.25) -- ++(1,0) node[right] {$x$};
-  \draw[->] (-2.5,0) -- ++(0,1) node[left,sloped] {$y$};
+  \draw[->] (0,-1.25) -- ++(.5,0) node[right] {$x$};
+  \draw[->] (-1.25,0) -- ++(0,1) node[left,sloped] {$y$};
 
   % Add length of each unit-cell direction
-  \node[anchor=south] at (0.5,1) {\SI{5}{\angstrom}};
+  \node[anchor=south] at (0.25,1) {\SI{5}{\angstrom}};
   \node[rotate=90,anchor=south] at (0,0.5) {\SI{10}{\angstrom}};
 
 \end{tikzpicture}
