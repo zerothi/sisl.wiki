@@ -1,0 +1,16 @@
+% Common packages for latex, specifically tikz
+\usepackage{siunitx}
+
+\usepackage{tikz}
+\usetikzlibrary{external}
+\tikzexternalize
+\tikzset{
+    % Enable the generation of the images in pdf format
+    external/system call/.add=
+    {}
+    {; convert -trim -density 300 -transparent white "\image.pdf" "\image.png";},
+    % All arrows *ARE* latex arrows, they are prettier.
+    >=latex,
+    % Default font-size is small
+    font=\small,
+}

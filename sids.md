@@ -1,5 +1,3 @@
-# sids
-
 **sids** provides an easy to use geometry tool which accomodates several
 features used in the electronic structure and molecular dynamics codes.
 

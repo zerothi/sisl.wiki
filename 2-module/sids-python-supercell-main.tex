@@ -1,0 +1,28 @@
+\documentclass{article}
+
+\input ../common.tex
+
+\begin{document}
+
+\tikzsetnextfilename{sids-python-supercell}
+\begin{tikzpicture}[x=.5cm]
+  % Draw super cells
+  \foreach \y in {-1,0,1} {
+      \foreach \x in {-2,-1,0,1,2} {
+          \draw[densely dotted] (\x,\y) rectangle ++(1,1);
+      }
+  }
+  % Draw the unit-cell rectangle in full
+  \draw (0,0) rectangle ++(1,1);
+  
+  % Add coordinate system arrows
+  \draw[->] (0,-1.25) -- ++(1,0) node[right] {$x$};
+  \draw[->] (-2.5,0) -- ++(0,1) node[left,sloped] {$y$};
+
+  % Add length of each unit-cell direction
+  \node[anchor=south] at (0.5,1) {\SI{5}{\angstrom}};
+  \node[rotate=90,anchor=south] at (0,0.5) {\SI{10}{\angstrom}};
+
+\end{tikzpicture}
+
+\end{document}
