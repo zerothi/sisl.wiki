@@ -10,7 +10,7 @@ There are several high-class objects that are the basis for
 many operations and functionality. To utilise sids there are
 3 basic objects that requires attention:
 
- - [[Atom]|python-atom]]
+ - [[Atom]|Python-Atom]]
 
    This object handles atomic information such as, 1) atomic number,
    2) atomic specie tag, 3) number of orbitals, 4) range of each orbital.
@@ -18,7 +18,7 @@ many operations and functionality. To utilise sids there are
    To create a new [[Atom|python-atom]] object one can call via one
    of these methods
 
-       C1 = sids.Atom(Z=6)
+       C1 = sids.Atom(6)
        C2 = sids.Atom[6]
 
     which results in a similar object.
@@ -26,7 +26,7 @@ many operations and functionality. To utilise sids there are
     Any atom defaults to 1 orbital and with a negative orbital range
     to denote it being undefined.
 
- - [[SuperCell|python-supercell]]
+ - [[SuperCell|Python-SuperCell]]
 
    This object handles the unit cell and its replicas in the larger,
    super cell.
@@ -45,10 +45,38 @@ many operations and functionality. To utilise sids there are
 
    The resulting super cell structure can be seen here:
 
-   [[sids-python-supercell.png]]
+   [[python-supercell.png]]
 
    where the *z* direction has been removed for better visualisation.
-   
+
+ - [[Geometry|Python-Geometry]]
+
+   This object handles the actual coordinates and unit cell information
+   to construct and manipulate geometries.
+
+   It gets assigned a [[SuperCell|Python-SuperCell]] which then associates
+   the coordinates to the position in the unit cell *and* the super cell.
+
+   Each coordinate also posses the atomic species information.
+
+   To create a geometry one does
+
+       geom = sids.Geometry([[0,0,0],[1,1,1]])
+       
+   which creates a geometry with two atoms, each atom defaults to the
+   Hydrogen atom, and the unit cell is in this case automatically
+   estimated to be `SuperCell([2,2,2])` estimated based on
+   the Cartesian bond-lengths.
+
+   To set all atoms equivalently simply do
+  
+       geom = sids.Geometry([[0,0,0],[1,1,1]],sids.Atom[2])
+
+   for Helium atoms.
+
+Further important codes are present which allows the creation of
+_e.g._ [[tight-binding models|Tight-binding]].
+
 
 <!---
 Local variables for emacs to turn on flyspell-mode
