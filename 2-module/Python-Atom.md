@@ -16,7 +16,7 @@ The `Atom` class can be created to arbitrary precision
 
     C = sids.Atom(6,orbs=2,R=(2.,5.),mass=14,tag='C_hello')
 
-which creates a Carbon atom with 2 orbitals, with 2. Å and 5. Å respectively.
+which creates a Carbon atom with 2 orbitals, with 2 Å and 5 Å respectively.
 The atom has a _tag_ which identifies it via the string `'C_hello'` which makes
 it comparable to other Carbon atoms with different settings.
 

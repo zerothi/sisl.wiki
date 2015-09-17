@@ -11,13 +11,14 @@ attached auxilliary information about its super cell range.
 Super cells are created simply by passing either of 3 cell
 options:
 
- 1. Pass a `cell` 3x3 matrix where `cell[i,:]` are the _i_th
-    lattice vector.
- 2. Pass a `cell` vector of length 3 which corresponds to a diagonal
- Cartesian unit cell with the diagonal elements.
- 3. Pass a `cell` vector of length 6 which corresponds to a skewed
-    unit cell with _a_, _b_, _c_, _\alpha_, _\beta_, _\gamma_ 
-    as commonly defined. 
+1. Pass a `cell` 3x3 matrix where `cell[i,:]` is the _i_th
+   lattice vector.
+2. Pass a `cell` vector of length 3 which corresponds to a diagonal
+   Cartesian unit cell with the diagonal elements.
+3. Pass a `cell` vector of length 6 which corresponds to a skewed
+   unit cell with _a_, _b_, _c_, _alpha_, _beta_, _gamma_ 
+   as commonly defined. 
+
 
     
 
