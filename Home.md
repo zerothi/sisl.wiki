@@ -5,7 +5,7 @@ It can be used as a purely command line utility providing manipulation
 routines, or used as a Python module to achieve greater flexibility.
 
  - [[Command line utilities|Command-line-utilities]]
- - [[Python module|sids-Python-module]]
+ - [[Python module|Python-module]]
 
 **sids** is licensed under [LGPL][lgpl].
 Please respect the license format.
