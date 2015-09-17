@@ -1,6 +1,4 @@
 
-## sids as a Python module
-
 **sids** as a module is like any other Python module, simply
 issue
 
