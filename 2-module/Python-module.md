@@ -1,16 +1,16 @@
 
-**sids** as a module is like any other Python module, simply
+sids as a module is like any other Python module, simply
 issue
 
     import sids
 
-to get access to **sids** in your Python script.
+to get access to sids in your Python script.
 
 There are several high-class objects that are the basis for
 many operations and functionality. To utilise sids there are
 3 basic objects that requires attention:
 
- - [[Atom]|Python-Atom]]
+ - [[Atom|Python-Atom]]
 
    This object handles atomic information such as, 1) atomic number,
    2) atomic specie tag, 3) number of orbitals, 4) range of each orbital.
