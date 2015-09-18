@@ -2,7 +2,7 @@
 The available commands for **sids** are:
 
 
-## `sgeom`
+## sgeom
 
 Easy conversion tool for manipulation of geometries.
 
