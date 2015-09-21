@@ -6,6 +6,7 @@ routines, or used as a Python module for greater flexibility.
 
  - [[Command line utilities|Command-line-utilities]]
  - [[Python module|Python-module]]
+ - [[Tight binding|Python-tight-binding]]
 
 sids is licensed under [LGPL][lgpl].
 Please respect the license format.
