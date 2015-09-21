@@ -109,6 +109,53 @@ We will here highlight a few methods inherent to the class
   of the axis lattice vector.
 
 
+### Auxiliary super cell
+
+The geometry is attached a [[SuperCell|Python-SuperCell]] object which
+holds information about the geometry periodicity.
+
+As an example we will create a geometry as
+
+    import sids
+    sc = sids.SuperCell([0.5,1,20]) # nsc = [1,1,1] default
+    A = sids.Atom(1,R=0.36) # Nearest neighbour interaction
+    g = sids.Geometry([[0.15,0.1,0],[0.4,0.35,0],
+                       [0.15,0.6,0],[0.4,0.85,0]], atoms=A, sc=sc)
+
+which results in this geometry
+
+[[python-geometry-range-111.png]]
+
+where all the black dots are the atoms, and the circle is the interaction range,
+(orbital range).
+However, the auxiliary cell is not big enough to encompass all connections.
+So if one uses the `close` method to retrieve all neighbours of any of the atoms
+the connection scheme will be erroneous. Two of the atoms will connect to 1 other atom
+and the other two atoms will connect to 2 other atoms.
+
+To correct the super cell we update the number of auxiliary cells by
+
+    g.set_nsc([3,3,1])
+
+which results in the following structure
+
+[[python-geometry-range-331.png]]
+
+where all connections are correctly found, any atom will connect to 4 atoms.
+
+If the orbitals in the system have a much larger interaction range we will again
+find an inconsistency in the number of atoms that is connected. For instance
+by making the interaction range `Atom(1,R=1.1)`, but only `nsc=[3,3,1]` will
+result in
+
+[[python-geometry-range-331-small.png]]
+
+which again becomes too small.
+
+The auxiliary cell is _extremely_ important in defining [[TightBinding|Python-tight-binding]]
+models where the interaction range and found neighbours are very important.
+
+
 
 <!---
 Local variables for emacs to turn on flyspell-mode

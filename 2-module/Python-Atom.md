@@ -1,5 +1,4 @@
-
-The `Atom` object handles all quantities related to atomic
+ `Atom` object handles all quantities related to atomic
 species and their settings.
 
 ## Creating atoms
@@ -22,3 +21,12 @@ it comparable to other Carbon atoms with different settings.
 
     
 
+
+<!---
+Local variables for emacs to turn on flyspell-mode
+% Local Variables:
+%   mode: flyspell
+%   tab-width: 4
+%   indent-tabs-mode: nil
+% End:
+-->

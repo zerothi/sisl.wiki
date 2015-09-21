@@ -1,0 +1,104 @@
+\documentclass{article}
+
+\input{../common.tex}
+
+\begin{document}
+
+\def\drawatoms#1{
+    \coordinate (A) at (0.15,0.1);
+    \coordinate (B) at (0.4,0.35);
+    \coordinate (C) at (0.15,0.6);
+    \coordinate (D) at (0.4,0.85);
+    \path[#1] (A) circle (1pt);
+    \path[#1] (B) circle (1pt);
+    \path[#1] (C) circle (1pt);
+    \path[#1] (D) circle (1pt);
+}
+
+\tikzsetnextfilename{python-geometry-range-111}
+\begin{tikzpicture}
+  
+  % Draw the unit-cell rectangle in full
+  \draw (0,0) rectangle ++(.5,1);
+  \drawatoms{fill}
+  \draw[densely dotted,blue] (B) circle (0.4);
+
+  \begin{scope}[xshift=.375cm]
+    \drawatoms{draw=red}
+  \end{scope}
+  
+\end{tikzpicture}
+
+\tikzsetnextfilename{python-geometry-range-331}
+\begin{tikzpicture}
+
+  % Draw super cells
+  \foreach \y in {-1,0,1,2} {
+      \draw[densely dotted] (-.5,\y) -- ++(1.5,0);
+  }
+  \foreach \x in {-.5,0,.5,1} {
+      \draw[densely dotted] (\x,-1) -- ++(0,3);
+  }
+  % Draw the unit-cell rectangle in full
+  \draw (0,0) rectangle ++(.5,1);
+  
+  \drawatoms{fill}
+  \draw[densely dotted,blue] (B) circle (0.4);
+
+  \foreach \xshift in {-0.375cm,0.375cm} {
+      \foreach \yshift in {-0.75cm,0.75cm} {
+          \begin{scope}[xshift=\xshift,yshift=\yshift]
+            \drawatoms{draw}
+          \end{scope}
+      }
+      \begin{scope}[xshift=\xshift]
+        \drawatoms{draw}
+      \end{scope}
+  }
+  \foreach \yshift in {-0.75cm,0.75cm} {
+      \begin{scope}[yshift=\yshift]
+        \drawatoms{draw}
+      \end{scope}
+  }
+  
+\end{tikzpicture}
+
+
+\tikzsetnextfilename{python-geometry-range-331-small}
+\begin{tikzpicture}
+
+  % Draw super cells
+  \foreach \y in {-1,0,1,2} {
+      \draw[densely dotted] (-.5,\y) -- ++(1.5,0);
+  }
+  \foreach \x in {-.5,0,.5,1} {
+      \draw[densely dotted] (\x,-1) -- ++(0,3);
+  }
+  % Draw the unit-cell rectangle in full
+  \draw (0,0) rectangle ++(.5,1);
+  
+  \drawatoms{fill}
+  \draw[densely dotted,blue] (B) circle (.85);
+
+  \foreach \xshift in {-0.375cm,0.375cm} {
+      \foreach \yshift in {-0.75cm,0.75cm} {
+          \begin{scope}[xshift=\xshift,yshift=\yshift]
+            \drawatoms{draw}
+          \end{scope}
+      }
+      \begin{scope}[xshift=\xshift]
+        \drawatoms{draw}
+      \end{scope}
+  }
+  \foreach \yshift in {-0.75cm,0.75cm} {
+      \begin{scope}[yshift=\yshift]
+        \drawatoms{draw}
+      \end{scope}
+  }
+  \begin{scope}[xshift=.75cm]
+    \drawatoms{draw=red}
+  \end{scope}
+  
+\end{tikzpicture}
+
+\end{document}
