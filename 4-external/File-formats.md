@@ -25,8 +25,11 @@ The currently accepted file formats are files with these endings:
    
    NOTE that sids currently does not implement writing [GULP][gulp] input files.
 
+9. ***ascii***, reads geometries from [BigDFT][bigdft] ascii input files.
+   
 
 [gulp]: http://nanochemistry.curtin.edu.au/gulp/
+[bigdft]: http://www.bigdft.org
 [siesta]: http://departments.icmab.es/leem/siesta/
 [tbtrans]: http://departments.icmab.es/leem/siesta/
 [vasp]: https://www.vasp.at/
