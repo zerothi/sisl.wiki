@@ -47,21 +47,28 @@ on-site energies have been set.
 there are a few things going on here:
 
 1. `dR` is an array of arbitrary length which can be
-   understood as spherical radii for returning the atoms
-   close to another atom or position.
+   understood as spherical radiis. The number of elements
+   can be arbitrarily long.
 
-    The array can be arbitrarily long and returns
-    a list of equal length with each list entry contain
-    all entries in the spherical shell defined by the
-    previous radii and the current radii.
+2. The `.close` command is a neighbourhood searching function
+   which returns lists of atomic indices close to a position.
 
-    In the above code `idx` returned from `close` is 
-    - `idx[0]` all atoms with distance <= .1 of atom `ia`
-    - `idx[1]` all atoms 0.1 < distance <= alat + 0.1 of atom `ia`
+   The first argument is a position in the unit cell. If the first
+   argument is an integer it is taken as an atomic index and the
+   position will be the atomic coordinate. The latter form is used
+   in the above code. The `dR` argument denotes the radii shells
+   where you want to find the closest atoms (in the entire supercell
+   structure).
+
+   In the above code `idx` returned from `close` is 
+   - `idx[0]` all atoms with distance <= .1 of atom `ia`
+   - `idx[1]` all atoms 0.1 < distance <= alat + 0.1 of atom `ia`
     
-2. `tb[ia,idx[0]] = (0.,1.)` sets the on-site energy to `0` and
-   the overlap matrix to `1`.
-3. `tb[ia,idx[1]] = (-2.7,0)` sets the nearest neighbour hopping
+3. `tb[ia,idx[0]] = (0.,1.)` sets the on-site energy to `0` and
+   the overlap matrix to `1`. Note that the only atom within 0.1 Å
+   is the atom it self.
+   
+4. `tb[ia,idx[1]] = (-2.7,0)` sets the nearest neighbour hopping
    integral to `-2.7` and the overlap matrix to `0`, hence yielding
    an orthogonal tight-binding model.
 
@@ -84,6 +91,9 @@ Which results in this band-structure
 [[python-graphene-nn-G-K.png]]
 
 Press this [source](3-tight-binding/python-graphene-nn.py) link to get the complete source.
+
+If you want a more thorough explanation of how to setup the individual
+hopping integrals you can see this [source](3-tight-binding/python-graphene-nn-explained.py).
 
 <!---
 Local variables for emacs to turn on flyspell-mode

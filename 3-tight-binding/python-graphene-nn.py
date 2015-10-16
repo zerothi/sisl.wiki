@@ -1,10 +1,15 @@
 #!/usr/bin/env python
 
-# Code as shown in the wiki
+#
+# This code is a complete example of the example given
+# on the Wiki page.
+#
+
 from __future__ import print_function, division
 
 import sids
 import numpy as np
+
 # Lattice constant
 alat = 1.42
 length = ( 1.5 ** 2 + 3. / 4. ) ** .5 * alat
