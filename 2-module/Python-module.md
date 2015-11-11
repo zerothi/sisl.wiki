@@ -74,8 +74,19 @@ many operations and functionality. To utilise sids there are
 
    for Helium atoms.
 
-Further important codes are present which allows the creation of
-_e.g._ [[tight-binding models|Tight-binding]].
+   If you want to specify the super cell size you can do either of
+   these equivalent actions:
+
+        geom = sids.Geometry([[0,0,0],[1,1,1]],sc=sc)
+        geom = sids.Geometry([[0,0,0],[1,1,1]],sc=[2,2,2])
+
+   Where the latter is equivalent to
+
+        geom = sids.Geometry([[0,0,0],[1,1,1]],
+                             sc=sids.SuperCell([2,2,2]))
+
+The super cell is important when you want to find neighbouring atoms as it
+handles periodicities etc. For instance when one creates [[tight-binding models|Python-tight-binding]] its definition is important.
 
 
 <!---
