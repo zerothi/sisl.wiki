@@ -10,11 +10,11 @@ class to contain information about a full simulation cell.
 
 The simplest way to create a `Geometry` is
 
-    geom = sids.Geometry([[0,0,0],[1,1,1]])
+    geom = sisl.Geometry([[0,0,0],[1,1,1]])
 
 which is a 2-atom Geometry with atoms located at origo
 and another shifted by 1 Å along each Cartesian coordinate.
-sids will automatically guess the [[SuperCell|Python-SuperCell]] to be
+sisl will automatically guess the [[SuperCell|Python-SuperCell]] to be
 `[2,2,2]`. This is done per the Cartesian bond-lengths along each direction.
 
 Any `Geometry` can have arbitrarily many atoms and any combination of
@@ -22,27 +22,27 @@ atomic species.
 
 For creating the graphene honeycomb unit cell you can do this
 
-    sc = sids.SuperCell([[1.5, 3.**.5 * 0.5, 0.],
+    sc = sisl.SuperCell([[1.5, 3.**.5 * 0.5, 0.],
                          [1.5,-3.**.5 * 0.5, 0.],
                          [0. , 0.          ,10.]], nsc=[3,3,1])
-    g = sids.Geometry([[0.,0.,0.],[1.,0.,0.]], atoms=sids.Atom[6], sc=sc)
+    g = sisl.Geometry([[0.,0.,0.],[1.,0.,0.]], atoms=sisl.Atom[6], sc=sc)
 
 where the bond-length is 1 Å.
 
 Similarly to generate hexagonal boron nitride the following change suffices
 
-    g = sids.Geometry([[0.,0.,0.],[1.,0.,0.]],
-                      atoms=[sids.Atom[5],sids.Atom[7]], sc=sc)
+    g = sisl.Geometry([[0.,0.,0.],[1.,0.,0.]],
+                      atoms=[sisl.Atom[5],sisl.Atom[7]], sc=sc)
 
 
 ### Default geometries
 
-sids implement several standard lattice structures defined in `sids.geom`.
+sisl implement several standard lattice structures defined in `sisl.geom`.
 
 The following geometries are present
 
-    from sids import Atom
-    from sids.geom import *
+    from sisl import Atom
+    from sisl.geom import *
 
 	honeycomb(1.42,Atom(6)) # graphene
 	honeycomb(1.42,Atom(6), square=True) # graphene in square unit-cell
@@ -69,7 +69,7 @@ using several of the methods inherent to the `Geometry` class.
 
 Creating a graphene flake of 40.000 atoms
 
-    from sids.geom import graphene
+    from sisl.geom import graphene
     g = graphene().tile(200, 0).tile(100, 1)
     g = graphene(square=True).tile(100, 0).tile(100, 1)
 
@@ -116,10 +116,10 @@ holds information about the geometry periodicity.
 
 As an example we will create a geometry as
 
-    import sids
-    sc = sids.SuperCell([0.5,1,20]) # nsc = [1,1,1] default
-    A = sids.Atom(1,R=0.36) # Nearest neighbour interaction
-    g = sids.Geometry([[0.15,0.1,0],[0.4,0.35,0],
+    import sisl
+    sc = sisl.SuperCell([0.5,1,20]) # nsc = [1,1,1] default
+    A = sisl.Atom(1,R=0.36) # Nearest neighbour interaction
+    g = sisl.Geometry([[0.15,0.1,0],[0.4,0.35,0],
                        [0.15,0.6,0],[0.4,0.85,0]], atoms=A, sc=sc)
 
 which results in this geometry
