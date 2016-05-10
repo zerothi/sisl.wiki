@@ -1,5 +1,5 @@
 
-sids implements an easy data object for creating tight-binding
+sisl implements an easy data object for creating tight-binding
 models.
 
 The easiest way to describe the tight-binding model is showcase
@@ -15,22 +15,22 @@ and provide tight-binding parameters for.
 
 First we create the geometry with nearest neighbour interactions
 
-    import sids
+    import sisl
     # Lattice constant
     alat = 1.42
     length = ( 1.5 ** 2 + 3. / 4. ) ** .5 * alat
-    C = sids.Atom(6,R=alat+0.1) # add small number for numerics
-    sc = sids.SuperCell([length,length,10,90,90,60],nsc=[3,3,1])
+    C = sisl.Atom(6,R=alat+0.1) # add small number for numerics
+    sc = sisl.SuperCell([length,length,10,90,90,60],nsc=[3,3,1])
     # Rotate supercell as the initial one is x = cartesian
     sc = sc.rotate(-30,v=[0,0,1])
-    gr = sids.Geometry([[0,0,0],[1,0,0]], atoms=C, sc=sc)
+    gr = sisl.Geometry([[0,0,0],[1,0,0]], atoms=C, sc=sc)
 
 which now results in a graphene unit cell with appropriate periodicity
 for nearest neighbour interactions.
 
 We now proceed to create the tight-binding object
 
-    tb = sids.TightBinding(gr)
+    tb = sisl.TightBinding(gr)
 
 now we have a tight-binding object, but _no_ hopping integrals or
 on-site energies have been set.

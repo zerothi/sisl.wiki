@@ -9,7 +9,7 @@
 # Code as shown in the wiki
 from __future__ import print_function, division
 
-import sids
+import sisl
 import numpy as np
 
 # Lattice constant
@@ -17,19 +17,19 @@ alat = 1.42
 length = ( 1.5 ** 2 + 3. / 4. ) ** .5 * alat
 
 # Create carbon atom
-C = sids.Atom(6, R=alat+0.1)
+C = sisl.Atom(6, R=alat+0.1)
 
 # Create super cell (this is ill-skewed)
-sc = sids.SuperCell([length,length,10,90,90,60], nsc=[3,3,1])
+sc = sisl.SuperCell([length,length,10,90,90,60], nsc=[3,3,1])
 # Rotate super cell
 sc = sc.rotate(-30, v=[0,0,1])
 
 # Create graphene unit cell
-gr = sids.Geometry([[0,0,0],[alat,0,0]], atoms=C, sc=sc)
+gr = sisl.Geometry([[0,0,0],[alat,0,0]], atoms=C, sc=sc)
 # Note this graphene geometry has 2 atoms, A and B lattice atoms.
 
 # Create tight-binding object
-tb = sids.TightBinding(gr)
+tb = sisl.TightBinding(gr)
 
 # Denote interactions ranges
 #     on-site , nearest neighbour

@@ -1,13 +1,13 @@
 
-sids as a module is like any other Python module, simply
+sisl as a module is like any other Python module, simply
 issue
 
-    import sids
+    import sisl
 
-to get access to sids in your Python script.
+to get access to sisl in your Python script.
 
 There are several high-class objects that are the basis for
-many operations and functionality. To utilise sids there are
+many operations and functionality. To utilise sisl there are
 3 basic objects that requires attention:
 
  - [[Atom|Python-Atom]]
@@ -18,8 +18,8 @@ many operations and functionality. To utilise sids there are
    To create a new [[Atom|python-atom]] object one can call via one
    of these methods
 
-        C1 = sids.Atom(6)
-        C2 = sids.Atom[6]
+        C1 = sisl.Atom(6)
+        C2 = sisl.Atom[6]
 
     which results in a similar object.
 
@@ -36,7 +36,7 @@ many operations and functionality. To utilise sids there are
 
    To create a super cell
 
-        sc = sids.SuperCell([5,10,20],[5,3,1])
+        sc = sisl.SuperCell([5,10,20],[5,3,1])
 
    which creates a super cell of `5x10x20` Angstrom and with a super cell
    with 5 auxiliary super cells in the *x* direction (2 on each side),
@@ -61,7 +61,7 @@ many operations and functionality. To utilise sids there are
 
    To create a geometry one does
 
-        geom = sids.Geometry([[0,0,0],[1,1,1]])
+        geom = sisl.Geometry([[0,0,0],[1,1,1]])
        
    which creates a geometry with two atoms, each atom defaults to the
    Hydrogen atom, and the unit cell is in this case automatically
@@ -70,20 +70,20 @@ many operations and functionality. To utilise sids there are
 
    To set all atoms equivalently simply do
   
-        geom = sids.Geometry([[0,0,0],[1,1,1]],sids.Atom[2])
+        geom = sisl.Geometry([[0,0,0],[1,1,1]],sisl.Atom[2])
 
    for Helium atoms.
 
    If you want to specify the super cell size you can do either of
    these equivalent actions:
 
-        geom = sids.Geometry([[0,0,0],[1,1,1]],sc=sc)
-        geom = sids.Geometry([[0,0,0],[1,1,1]],sc=[2,2,2])
+        geom = sisl.Geometry([[0,0,0],[1,1,1]],sc=sc)
+        geom = sisl.Geometry([[0,0,0],[1,1,1]],sc=[2,2,2])
 
    Where the latter is equivalent to
 
-        geom = sids.Geometry([[0,0,0],[1,1,1]],
-                             sc=sids.SuperCell([2,2,2]))
+        geom = sisl.Geometry([[0,0,0],[1,1,1]],
+                             sc=sisl.SuperCell([2,2,2]))
 
 The super cell is important when you want to find neighbouring atoms as it
 handles periodicities etc. For instance when one creates [[tight-binding models|Python-tight-binding]] its definition is important.
