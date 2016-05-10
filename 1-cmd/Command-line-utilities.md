@@ -1,5 +1,5 @@
 
-The available commands for sids are:
+The available commands for sisl are:
 
 
 ## sgeom
