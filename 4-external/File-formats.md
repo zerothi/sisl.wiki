@@ -26,14 +26,16 @@ The currently accepted file formats are files with these endings:
    NOTE that sisl currently does not implement writing [GULP][gulp] input files.
 
 9. ***ascii***, reads geometries from [BigDFT][bigdft] ascii input files.
-   
+
+9. ***win***, reads geometries and Hamiltonians [Wannier90][w90] files (*_hk.dat* and *_centres.xyz*)
+    
 
 [gulp]: http://nanochemistry.curtin.edu.au/gulp/
 [bigdft]: http://www.bigdft.org
 [siesta]: http://departments.icmab.es/leem/siesta/
 [tbtrans]: http://departments.icmab.es/leem/siesta/
 [vasp]: https://www.vasp.at/
-
+[w90]: https://www.wannier.org
 
 <!---
 Local variables for emacs to turn on flyspell-mode
