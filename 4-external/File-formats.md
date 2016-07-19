@@ -35,7 +35,7 @@ The currently accepted file formats are files with these endings:
 [siesta]: http://departments.icmab.es/leem/siesta/
 [tbtrans]: http://departments.icmab.es/leem/siesta/
 [vasp]: https://www.vasp.at/
-[w90]: https://www.wannier.org
+[w90]: http://www.wannier.org
 
 <!---
 Local variables for emacs to turn on flyspell-mode
