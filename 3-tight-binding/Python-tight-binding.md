@@ -23,7 +23,7 @@ First we create the geometry with nearest neighbour interactions
     sc = sisl.SuperCell([length,length,10,90,90,60],nsc=[3,3,1])
     # Rotate supercell as the initial one is x = cartesian
     sc = sc.rotate(-30,v=[0,0,1])
-    gr = sisl.Geometry([[0,0,0],[1,0,0]], atoms=C, sc=sc)
+    gr = sisl.Geometry([[0,0,0],[1,0,0]], atom=C, sc=sc)
 
 which now results in a graphene unit cell with appropriate periodicity
 for nearest neighbour interactions.

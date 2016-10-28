@@ -25,11 +25,11 @@ sc = sisl.SuperCell([length,length,10,90,90,60], nsc=[3,3,1])
 sc = sc.rotate(-30, v=[0,0,1])
 
 # Create graphene unit cell
-gr = sisl.Geometry([[0,0,0],[alat,0,0]], atoms=C, sc=sc)
+gr = sisl.Geometry([[0,0,0],[alat,0,0]], atom=C, sc=sc)
 # Note this graphene geometry has 2 atoms, A and B lattice atoms.
 
 # Create tight-binding object
-tb = sisl.TightBinding(gr)
+tb = sisl.Hamiltonian(gr)
 
 # Denote interactions ranges
 #     on-site , nearest neighbour
@@ -41,28 +41,28 @@ dR = (0.1     , alat + 0.1)
 
 # atom A
 # On-site (orthogonal
-tb[0,0] = (0.  , 1.)
+tb[0,0] = 0.
 # hopping to B (in-cell = 0,0)
-tb[0,1] = (-2.7, 0.)
+tb[0,1] = -2.7
 # hopping to B (in neighbour cell = -1,0)
 # We first need to get the offset of the atomic
 # index for the neighbouring cell
 off = gr.sc_index([-1,0,0]) * len(gr)
-tb[0,off+1] = (-2.7, 0.)
+tb[0,off+1] = -2.7
 # The last hopping to B (in neighbour cell = 0, -1)
 off = gr.sc_index([0,-1,0]) * len(gr)
-tb[0,off+1] = (-2.7, 0.)
+tb[0,off+1] = -2.7
 
 # We repeat the same sequence for atom B
-tb[1,1] = (0.  , 1.)
+tb[1,1] = 0.
 # hopping to A (in-cell = 0,0)
-tb[1,0] = (-2.7, 0.)
+tb[1,0] = -2.7
 # hopping to A (in neighbour cell = 1,0)
 off = gr.sc_index([1,0,0]) * len(gr)
-tb[1,off+0] = (-2.7, 0.)
+tb[1,off+0] = -2.7
 # The last hopping to A (in neighbour cell = 0, 1)
 off = gr.sc_index([0,1,0]) * len(gr)
-tb[1,off+0] = (-2.7, 0.)
+tb[1,off+0] = -2.7
 
 # Now we can calculate the band-structure
 nk = 200
@@ -78,4 +78,4 @@ plt.plot(kpts,eigs[:,0])
 plt.plot(kpts,eigs[:,1])
 plt.show()
 
-    
+

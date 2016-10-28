@@ -25,14 +25,14 @@ For creating the graphene honeycomb unit cell you can do this
     sc = sisl.SuperCell([[1.5, 3.**.5 * 0.5, 0.],
                          [1.5,-3.**.5 * 0.5, 0.],
                          [0. , 0.          ,10.]], nsc=[3,3,1])
-    g = sisl.Geometry([[0.,0.,0.],[1.,0.,0.]], atoms=sisl.Atom[6], sc=sc)
+    g = sisl.Geometry([[0.,0.,0.],[1.,0.,0.]], atom=sisl.Atom[6], sc=sc)
 
 where the bond-length is 1 Å.
 
 Similarly to generate hexagonal boron nitride the following change suffices
 
     g = sisl.Geometry([[0.,0.,0.],[1.,0.,0.]],
-                      atoms=[sisl.Atom[5],sisl.Atom[7]], sc=sc)
+                      atom=[sisl.Atom[5],sisl.Atom[7]], sc=sc)
 
 
 ### Default geometries
@@ -120,7 +120,7 @@ As an example we will create a geometry as
     sc = sisl.SuperCell([0.5,1,20]) # nsc = [1,1,1] default
     A = sisl.Atom(1,R=0.36) # Nearest neighbour interaction
     g = sisl.Geometry([[0.15,0.1,0],[0.4,0.35,0],
-                       [0.15,0.6,0],[0.4,0.85,0]], atoms=A, sc=sc)
+                       [0.15,0.6,0],[0.4,0.85,0]], atom=A, sc=sc)
 
 which results in this geometry
 

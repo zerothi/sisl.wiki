@@ -23,13 +23,13 @@ sc = sisl.SuperCell([length,length,10,90,90,60], nsc=[3,3,1])
 sc = sc.rotate(-30, v=[0,0,1])
 
 # Create graphene unit cell
-gr = sisl.Geometry([[0,0,0],[alat,0,0]], atoms=C, sc=sc)
+gr = sisl.Geometry([[0,0,0],[alat,0,0]], atom=C, sc=sc)
 
 # Write to xyz file (repeated a couple of times for visual effect)
 gr.tile(3, 0).tile(3, 1).write('graphene_3x3.xyz')
 
 # Create tight-binding object
-tb = sisl.TightBinding(gr)
+tb = sisl.Hamiltonian(gr)
 
 # Denote interactions ranges
 #     on-site , nearest neighbour
@@ -37,8 +37,8 @@ dR = (0.1     , alat + 0.1)
 for ia in gr:
     # Get interacting atoms
     idx = gr.close(ia, dR=dR)
-    tb[ia,idx[0]] = ( 0. , 1.)
-    tb[ia,idx[1]] = (-2.7, 0.)
+    tb[ia,idx[0]] =  0.
+    tb[ia,idx[1]] = -2.7
 
 # Now we can calculate the band-structure
 nk = 200
@@ -54,4 +54,4 @@ plt.plot(kpts,eigs[:,0])
 plt.plot(kpts,eigs[:,1])
 plt.savefig('python-graphene-nn-G-K.png', bbox_inches='tight')
 
-    
+
