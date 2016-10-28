@@ -40,7 +40,7 @@ dR = (0.1     , alat + 0.1)
 # the first atom
 
 # atom A
-# On-site (orthogonal
+# On-site (orthogonal)
 tb[0,0] = 0.
 # hopping to B (in-cell = 0,0)
 tb[0,1] = -2.7

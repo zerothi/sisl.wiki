@@ -45,12 +45,12 @@ The following geometries are present
     from sisl.geom import *
 
 	honeycomb(1.42,Atom(6)) # graphene
-	honeycomb(1.42,Atom(6), ortho=True) # graphene in an orthogonal unit-cell
+	honeycomb(1.42,Atom(6), orthogonal=True) # graphene in an orthogonal unit-cell
 	honeycomb(1.42,[Atom(5),Atom(7)]) # Hexagonal boron-nitride
-	honeycomb(1.42,[Atom(5),Atom(7)], ortho=True) # Orthogonal hexagonal boron-nitride 
+	honeycomb(1.42,[Atom(5),Atom(7)], orthogonal=True) # Orthogonal hexagonal boron-nitride 
 
     graphene() # shorthand for `honeycomb(1.42,Atom(6))`
-    graphene(ortho=True) # shorthand for `honeycomb(1.42,Atom(6),ortho=True)`
+    graphene(orthogonal=True) # shorthand for `honeycomb(1.42,Atom(6),orthogonal=True)`
 
 	sc(alat,Atom) # Simple Cubic lattice
 	bcc(alat,Atom) # BCC lattice
@@ -71,7 +71,7 @@ Creating a graphene flake of 40.000 atoms
 
     from sisl.geom import graphene
     g = graphene().tile(200, 0).tile(100, 1)
-    g = graphene(ortho=True).tile(100, 0).tile(100, 1)
+    g = graphene(orthogonal=True).tile(100, 0).tile(100, 1)
 
 which creates a skewed unit cell axis or an orthogonal cell, respectively.
 
