@@ -86,7 +86,8 @@ many operations and functionality. To utilise sisl there are
                              sc=sisl.SuperCell([2,2,2]))
 
 The super cell is important when you want to find neighbouring atoms as it
-handles periodicities etc. For instance when one creates [[tight-binding models|Python-tight-binding]] its definition is important.
+handles periodicities etc. For instance when one creates [[tight-binding models|Python-tight-binding]]
+its definition is important.
 
 
 <!---

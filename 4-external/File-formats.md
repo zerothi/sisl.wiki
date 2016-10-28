@@ -27,8 +27,10 @@ The currently accepted file formats are files with these endings:
 
 9. ***ascii***, reads geometries from [BigDFT][bigdft] ascii input files.
 
-9. ***win***, reads geometries and Hamiltonians [Wannier90][w90] files (*_hk.dat* and *_centres.xyz*)
-    
+10. ***win***, reads geometries and Hamiltonians [Wannier90][w90] files (*_hk.dat* and *_centres.xyz*)
+
+11. ***xsf***, reads geometries from xsf files with possible associated vector components (forces)
+
 
 [gulp]: http://nanochemistry.curtin.edu.au/gulp/
 [bigdft]: http://www.bigdft.org

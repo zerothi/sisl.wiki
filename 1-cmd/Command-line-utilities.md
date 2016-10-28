@@ -12,14 +12,6 @@ be read and, some written again.
 By default `sgeom` takes two arguments, the first is the geometry
 to be processed, the second is the output geometry.
 
-`sgeom` can also be used via Unix pipes in which case the output has
-to be directly specified on the command-line. Hence
-
-    sgeom in.fdf out.fdf
-    sgeom in.fdf | sgeom -o out.fdf
-
-are equivalent commands.
-
 There are many possible ways to alter the geometries read by `sgeom`. To
 see all available modes, use this command
 

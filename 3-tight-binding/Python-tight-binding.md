@@ -28,11 +28,11 @@ First we create the geometry with nearest neighbour interactions
 which now results in a graphene unit cell with appropriate periodicity
 for nearest neighbour interactions.
 
-We now proceed to create the tight-binding object
+We now proceed to create the Hamiltonian object
 
-    tb = sisl.TightBinding(gr)
+    tb = sisl.Hamiltonian(gr)
 
-now we have a tight-binding object, but _no_ hopping integrals or
+now we have a Hamiltonian/tight-binding object, but _no_ hopping integrals or
 on-site energies have been set.
 
     # Denote interactions ranges
@@ -41,8 +41,8 @@ on-site energies have been set.
     for ia in gr:
         # Get interacting atoms
         idx = gr.close(ia, dR=dR)
-        tb[ia,idx[0]] = ( 0. , 1.)
-        tb[ia,idx[1]] = (-2.7, 0.)
+        tb[ia,idx[0]] = 0.
+        tb[ia,idx[1]] = -2.7
 
 there are a few things going on here:
 
@@ -64,13 +64,13 @@ there are a few things going on here:
    - `idx[0]` all atoms with distance <= .1 of atom `ia`
    - `idx[1]` all atoms 0.1 < distance <= alat + 0.1 of atom `ia`
     
-3. `tb[ia,idx[0]] = (0.,1.)` sets the on-site energy to `0` and
-   the overlap matrix to `1`. Note that the only atom within 0.1 Å
-   is the atom it self.
+3. `tb[ia,idx[0]] = 0.` sets the on-site energy to `0`. By default the
+   Hamiltonian object is an orthogonal matrix (i.e. the overlap matrix
+   is the unity matrix). 
+   Note that the only atom within 0.1 Å is the atom it self.
    
-4. `tb[ia,idx[1]] = (-2.7,0)` sets the nearest neighbour hopping
-   integral to `-2.7` and the overlap matrix to `0`, hence yielding
-   an orthogonal tight-binding model.
+4. `tb[ia,idx[1]] = -2.7` sets the nearest neighbour hopping
+   integral to `-2.7`.
 
 To finalise the bandstructure we calculate the bandstructure from
 `\Gamma` to `K` (so not full band-structure).
