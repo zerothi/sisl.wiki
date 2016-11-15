@@ -20,6 +20,7 @@ in the `PYTHONPATH`:
  1. [numpy][numpy]
  2. [Scipy][scipy]
  3. [netcdf4-python][netcdf4-python]
+ 4. [Setuptools][setuptools]
 
 Once the above packages are available to Python you can initiate the
 installation by:
@@ -50,7 +51,7 @@ If you want to contribute please follow the standard *github* way:
 [numpy]: http://www.numpy.org
 [scipy]: http://www.scipy.org
 [netcdf4-python]: http://unidata.github.io/netcdf4-python
-
+[setuptools]: https://pypi.python.org/pypi/setuptools
 
 
 <!---
