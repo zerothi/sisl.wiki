@@ -21,6 +21,7 @@ in the `PYTHONPATH`:
  2. [Scipy][scipy]
  3. [netcdf4-python][netcdf4-python]
  4. [Setuptools][setuptools]
+ 5. [Six][six]
 
 Once the above packages are available to Python you can initiate the
 installation by:
@@ -52,7 +53,7 @@ If you want to contribute please follow the standard *github* way:
 [scipy]: http://www.scipy.org
 [netcdf4-python]: http://unidata.github.io/netcdf4-python
 [setuptools]: https://pypi.python.org/pypi/setuptools
-
+[six]: https://pypi.python.org/pypi/six
 
 <!---
 Local variables for emacs to turn on flyspell-mode
