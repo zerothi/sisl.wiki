@@ -17,18 +17,18 @@ Please respect the license format.
 Before installation sisl requires these packages already present
 in the `PYTHONPATH`:
 
- 1. [numpy][numpy]
- 2. [Scipy][scipy]
- 3. [netcdf4-python][netcdf4-python]
- 4. [Setuptools][setuptools]
- 5. [Six][six]
+ 1. [Setuptools][setuptools]
+ 2. [Six][six]
+ 3. [numpy][numpy]
+ 4. [Scipy][scipy]
+ 5. [netcdf4-python][netcdf4-python]
 
 Once the above packages are available to Python you can initiate the
 installation by:
 
     python setup.py install --prefix=<prefix>
 
-Note that sisl is *both* *>=2.6* and *>=3.2* compliant.
+Note that sisl is *both* *>=2.7* and *>=3.4* compliant.
 
 Replace `python` with `python3` for Python3 installation.
 
