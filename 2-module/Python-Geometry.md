@@ -108,6 +108,12 @@ We will here highlight a few methods inherent to the class
   Extends another geometry on top of the current one in the direction
   of the axis lattice vector.
 
+- `prepend(other, axis)`
+
+  Extends another geometry below of the current one in the direction
+  of the axis lattice vector. This is equivalent to `append` but with
+  the order of the atoms being the `other`, then the current atoms.
+
 
 ### Auxiliary super cell
 
@@ -152,7 +158,7 @@ result in
 
 which again becomes too small.
 
-The auxiliary cell is _extremely_ important in defining [[TightBinding|Python-tight-binding]]
+The auxiliary cell is _extremely_ important in defining [[Hamiltonian|Python-tight-binding]]
 models where the interaction range and found neighbours are very important.
 
 
