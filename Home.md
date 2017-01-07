@@ -14,6 +14,11 @@ Please respect the license format.
 
 ## Installation
 
+sisl enables installation using the faster methods of PyPi and Conda:
+
+    pypi install sisl
+    conda install -c zerothi sisl
+
 Before installation sisl requires these packages already present
 in the `PYTHONPATH`:
 
