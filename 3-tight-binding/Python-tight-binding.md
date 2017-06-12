@@ -37,16 +37,16 @@ on-site energies have been set.
 
     # Denote interactions ranges
     #     on-site , nearest neighbour
-    dR = (0.1     , alat + 0.1)
+    R = (0.1     , alat + 0.1)
     for ia in gr:
         # Get interacting atoms
-        idx = gr.close(ia, dR=dR)
+        idx = gr.close(ia, R)
         tb[ia,idx[0]] = 0.
         tb[ia,idx[1]] = -2.7
 
 there are a few things going on here:
 
-1. `dR` is an array of arbitrary length which can be
+1. `R` is an array of arbitrary length which can be
    understood as spherical radiis. The number of elements
    can be arbitrarily long.
 
@@ -56,7 +56,7 @@ there are a few things going on here:
    The first argument is a position in the unit cell. If the first
    argument is an integer it is taken as an atomic index and the
    position will be the atomic coordinate. The latter form is used
-   in the above code. The `dR` argument denotes the radii shells
+   in the above code. The `R` argument denotes the radii shells
    where you want to find the closest atoms (in the entire supercell
    structure).
 
