@@ -31,6 +31,8 @@ The currently accepted file formats are files with these endings:
 
 11. ***xsf***, reads geometries from xsf files with possible associated vector components (forces)
 
+Many more files have entered the code base and the list is continuously extended. Please see the documentation for complete details of covered files.
+
 
 [gulp]: http://nanochemistry.curtin.edu.au/gulp/
 [bigdft]: http://www.bigdft.org
