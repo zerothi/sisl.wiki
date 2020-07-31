@@ -23,19 +23,16 @@ Before installation sisl requires these packages already present
 in the `PYTHONPATH`:
 
  1. [Setuptools][setuptools]
- 2. [Six][six]
- 3. [numpy][numpy]
- 4. [Scipy][scipy]
- 5. [netcdf4-python][netcdf4-python]
+ 2. [numpy][numpy]
+ 3. [Scipy][scipy]
+ 4. [netcdf4-python][netcdf4-python]
 
 Once the above packages are available to Python you can initiate the
 installation by:
 
     python setup.py install --prefix=<prefix>
 
-Note that sisl is *both* *>=2.7* and *>=3.4* compliant.
-
-Replace `python` with `python3` for Python3 installation.
+Note that sisl is *only* *>=3.6* compliant.
 
 
 ## Contributions, issues and bugs
@@ -58,7 +55,6 @@ If you want to contribute please follow the standard *github* way:
 [scipy]: http://www.scipy.org
 [netcdf4-python]: http://unidata.github.io/netcdf4-python
 [setuptools]: https://pypi.python.org/pypi/setuptools
-[six]: https://pypi.python.org/pypi/six
 
 <!---
 Local variables for emacs to turn on flyspell-mode
